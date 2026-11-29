@@ -11,13 +11,7 @@ class TagRepository:
             "ON CONFLICT (user_id, movie_id, tag) DO NOTHING",
             (tag.user_id, tag.movie_id, tag.tag))
 
-    def remove_tag_from_movie(self, movie_id: int, tag: str) -> None:
-        self.connection.execute(
-            "DELETE FROM tags WHERE movie_id = %s AND tag = %s",
-            (movie_id, tag)
-        )
-
-    def remove_movietag_by_user(self, user_id: int, movie_id: int, tag: str) -> None:
+    def remove_tag(self, user_id: int, movie_id: int, tag: str) -> None:
         self.connection.execute(
             "DELETE FROM tags WHERE user_id = %s AND movie_id = %s AND tag = %s",
             (user_id, movie_id, tag)
