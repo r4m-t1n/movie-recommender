@@ -41,12 +41,12 @@ def extract_movies(movies_path, conn):
                 "INSERT INTO movies (movie_id, title, year) VALUES (%s, %s, %s)",
                 (new_line["movieId"], new_line["title"], year))
 
-            for genre_type in new_line["genres"].split('|'):
-                if genre_type == "(no genres listed)":
+            for genre in new_line["genres"].split('|'):
+                if genre == "(no genres listed)":
                     break
                 conn.execute(
-                    "INSERT INTO genres (movie_id, genre_type) VALUES (%s, %s)",
-                    (new_line["movieId"], genre_type))
+                    "INSERT INTO genres (movie_id, genre) VALUES (%s, %s)",
+                    (new_line["movieId"], genre))
 
         conn.execute("SELECT setval(pg_get_serial_sequence('movies', 'movie_id'), %s)", (movies_serial,))
 
