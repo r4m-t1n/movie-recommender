@@ -1,3 +1,4 @@
+from collections.abc import Iterator
 import psycopg
 from movie_recommender.models import Rating
 
@@ -20,6 +21,33 @@ class RatingRepository:
         if result is None:
             return None
         return Rating(*result)
+
+    def get_ratings(self) -> Iterator[tuple]:
+        with self.connection.cursor("all_ratings") as cur:
+            cur.itersize = 10000
+            cur.execute(
+                "SELECT user_id, movie_id, rating, rated_at FROM ratings")
+
+            yield from cur
+
+    def get_total_ratings(self) -> int:
+        result = self.connection.execute(
+            "SELECT COUNT(*) FROM ratings").fetchone()[0]
+
+        return result
+
+    def get_total_rated_movies(self) -> int:
+        result = self.connection.execute(
+            "SELECT COUNT(DISTINCT movie_id) FROM ratings ",
+            "ORDER BY user_id ASC").fetchone()[0]
+
+        return result
+
+    def get_total_users_rated(self) -> int:
+        result = self.connection.execute(
+            "SELECT COUNT(DISTINCT user_id) FROM ratings").fetchone()[0]
+
+        return result
 
     def get_average_rating(self, movie_id: int) -> float | None:
         result = self.connection.execute(

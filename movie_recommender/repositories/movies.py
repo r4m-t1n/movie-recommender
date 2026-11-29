@@ -1,5 +1,5 @@
 import psycopg
-from models import Movie
+from movie_recommender.models import Movie
 
 class MovieRepository:
     def __init__(self, connection: psycopg.Connection):
@@ -14,12 +14,18 @@ class MovieRepository:
             (movie_id, imdb_id,))
         return movie_id
 
-    def search_movie(self, string: str):
+    def search_movie(self, string: str) -> list[tuple]:
         results = self.connection.execute(
             "SELECT movie_id, title, year FROM movies WHERE title ILIKE %s",
             (f"%{string}%", )).fetchall()
 
         return results
+
+    def get_total_movies(self) -> int:
+        result = self.connection.execute(
+            "SELECT COUNT(*) FROM ratings", ).fetchone()[0]
+
+        return result
 
     def get_movie_by_id(self, movie_id: int) -> Movie | None:
         result = self.connection.execute(
@@ -39,3 +45,21 @@ class MovieRepository:
         if result is None:
             return None
         return Movie(*result)
+
+    def get_imdb_id_by_movie_id(self, movie_id: int) -> int | None:
+        result = self.connection.execute(
+            "SELECT imdb_id WHERE movie_id = %s", (movie_id,)
+        ).fetchone()
+
+        if result is None:
+            return None
+        return result[0]
+
+    def get_movies(self, limit: int, offset: int) -> list[tuple]:
+        results = self.connection.execute(
+            "SELECT movie_id, title, year FROM movies "
+            "ORDER BY year DESC, movie_id ASC "
+            "LIMIT %s OFFSET %s", (limit, offset)
+        )
+
+        return results
