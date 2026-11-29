@@ -33,3 +33,22 @@ class Movie:
 class Link:
     movie_id: int
     imdb_id: int
+
+@dataclass
+class Genre:
+    movie_id: int
+    genre: str
+
+@dataclass
+class Rating:
+    user_id: int
+    movie_id: int
+    rating: int
+    rated_at: datetime.datetime | None
+
+@dataclass
+class Tag:
+    user_id: int
+    movie_id: int
+    tag: str
+    rated_at: datetime.datetime | None
