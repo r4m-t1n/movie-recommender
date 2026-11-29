@@ -1,5 +1,5 @@
 import psycopg
-from models import Tag
+from movie_recommender.models import Tag
 
 class TagRepository:
     def __init__(self, connection: psycopg.Connection):

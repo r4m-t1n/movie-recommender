@@ -1,5 +1,5 @@
 import psycopg
-from models import Session
+from movie_recommender.models import Session
 
 class SessionRepository:
     def __init__(self, connection: psycopg.Connection):

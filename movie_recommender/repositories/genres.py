@@ -1,5 +1,5 @@
 import psycopg
-from models import Genre
+from movie_recommender.models import Genre
 
 class GenreRepository:
     def __init__(self, connection: psycopg.Connection):

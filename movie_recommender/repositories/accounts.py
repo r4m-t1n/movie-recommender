@@ -1,6 +1,6 @@
 from datetime import datetime
 import psycopg
-from models import Account
+from movie_recommender.models import Account
 
 class AccountRepository:
     def __init__(self, connection: psycopg.Connection):

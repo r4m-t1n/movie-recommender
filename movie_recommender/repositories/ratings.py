@@ -1,5 +1,5 @@
 import psycopg
-from models import Rating
+from movie_recommender.models import Rating
 
 class RatingRepository:
     def __init__(self, connection: psycopg.Connection):
