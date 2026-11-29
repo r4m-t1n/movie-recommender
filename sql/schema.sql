@@ -40,9 +40,9 @@ CREATE TABLE movies(
 
 CREATE TABLE genres(
     movie_id INTEGER,
-    genre_type TEXT NOT NULL,
+    genre TEXT NOT NULL,
 
-    PRIMARY KEY (movie_id, genre_type),
+    PRIMARY KEY (movie_id, genre),
 
     FOREIGN KEY (movie_id)
         REFERENCES movies(movie_id)
@@ -54,7 +54,7 @@ CREATE TABLE tags(
     user_id INTEGER,
     movie_id INTEGER,
     tag TEXT NOT NULL,
-    tagged_at TIMESTAMPTZ NOT NULL,
+    tagged_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     PRIMARY KEY (user_id, movie_id, tag),
 
@@ -77,7 +77,7 @@ CREATE TABLE ratings(
     user_id INTEGER,
     movie_id INTEGER,
     rating SCORE NOT NULL,
-    rated_at TIMESTAMPTZ NOT NULL,
+    rated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     PRIMARY KEY (user_id, movie_id),
 
